@@ -451,12 +451,12 @@ const MOVES = [
  {id:"t7", who:0, name:"Humahuaca ↔ Iruya", note:"Ida y vuelta. Tope: 2 × la tarifa Jujuy–Iruya ($ 27.800). Comprar el día anterior.", ars:55600, src:["Todo Jujuy, tarifa desde el 1/10/2026",TJ]},
  {id:"t8", who:0, name:"Humahuaca → Jujuy y al aeropuerto", note:"Micro ($ 15.800) + colectivo al aeropuerto ($ 5.245, sin fuente)", ars:21045, src:["Todo Jujuy, tarifa desde el 1/10/2026",TJ]}
 ];
-let state = {tab:"votar", manualN:false, applied:false, prevSel:null, sel:{}, moves:{}, alt:{}, f:{}, me:"", vid:"", myv:{}, n1:6, n2:11, usd:1660, bud:1000};
+let state = {tab:"votar", manualSel:false, manualN:false, applied:false, prevSel:null, sel:{}, moves:{}, alt:{}, f:{}, me:"", vid:"", myv:{}, n1:6, n2:11, usd:1660, bud:1000};
 const nOf=s=>s.week1?state.n1:state.n2;
 const szOf=s=>{ const n=nOf(s); return s.week1?(n<=5?5:6):(n<=10?10:11); };
 const tot=(s,o)=>{ const v=o.t[szOf(s)]; return v==null?null:v; };
 MOVES.forEach(m=>{ if(m.id){ state.moves[m.id]=false; state.alt[m.id]=0; } });
-const KEY="norte2027n";
+const KEY="norte2027o";
 try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.sel){ state={...state,...s, moves:{...state.moves,...s.moves}, alt:{...state.alt,...s.alt}, f:{}, applied:false, prevSel:null, tab:"votar"}; } }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} };
 const $=s=>document.querySelector(s);
@@ -505,7 +505,7 @@ function renderRoute(){
   r.innerHTML=STOPS.map(s=>{ const mv=myVote(s.id), n=LV&&LV[s.id]?Object.values(LV[s.id]).reduce((a,b)=>a+b.length,0):0;
     return `<button class="stab ${s.id===cur?"on":""} ${goes(s)?"":"off"}" type="button" data-go="${s.id}" aria-current="${s.id===cur}">${mv?`<i class="ok">✓</i>`:""}${s.name.replace(/ \(.*\)/,"")}${n?`<i class="n">${n}</i>`:""}</button>`; }).join(""); }
 const FILTERS=[["cap25","Hasta $ 25.000 por persona por noche",(o,s)=>pp(s,o)!=null&&pp(s,o)/s.nights<=25000],["cap40","Hasta $ 40.000 p/p por noche",(o,s)=>pp(s,o)!=null&&pp(s,o)/s.nights<=40000],["cap60","Hasta $ 60.000 p/p por noche",(o,s)=>pp(s,o)!=null&&pp(s,o)/s.nights<=60000],["tilc","Quebrada: solo Tilcara (sin Maimará ni Purmamarca)",(o,s)=>s.id!=="tilcara"||!/Maimará|Purmamarca/.test(o.sub)],["tog","Todos en un mismo lugar",o=>o.tog],["near","A 400 m o menos del centro",o=>o.near==="c"],["kit","Con cocina",o=>o.kit],["host","Hostels",o=>o.hostel]];
-const PRESETS=[["rec","Recomendadas","la que yo elegiría en cada parada, mirando precio, ubicación y reseñas"],["voted","Lo más votado","la opción con más votos del grupo en cada parada (donde nadie votó, queda la recomendada)"],["cheap","Lo más barato","la más barata de cada parada"],["together","Todos juntos","la más barata donde entramos todos en un mismo lugar, sin contar hostels"],["center","Céntrico","la más barata a 400 m o menos del centro"]];
+const PRESETS=[["voted","Lo más votado","la opción con más votos del grupo en cada parada (donde nadie votó o no hay precio, queda la recomendada)"],["rec","Recomendadas","la que yo elegiría en cada parada, mirando precio, ubicación y reseñas"],["cheap","Lo más barato","la más barata de cada parada"],["together","Todos juntos","la más barata donde entramos todos en un mismo lugar, sin contar hostels"],["center","Céntrico","la más barata a 400 m o menos del centro"]];
 function renderPresets(){ const hasV=LV&&STOPS.some(s=>vtop(s)); const P=PRESETS.filter(p=>p[0]!=="voted"||hasV); const on=P.find(p=>STOPS.every(s=>pick(s,p[0]).key===state.sel[s.id]));
   $("#plist").innerHTML=`<span>Armar el viaje con:</span>`+P.map(p=>`<button class="pill ${on&&on[0]===p[0]?"on":""}" type="button" data-preset="${p[0]}" aria-pressed="${!!(on&&on[0]===p[0])}">${p[1]}</button>`).join("")+(on?"":`<span class="pill on" style="cursor:default">Armado a mano</span>`);
   const nf=Object.values(state.f).some(Boolean);
@@ -639,7 +639,7 @@ let LV=null;
 const slug=n=>"n_"+String(n||"").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"_").slice(0,60);
 const nameOf=v=>{ const n=VOTES&&VOTES.names.find(n=>slug(n)===v); return n||v.replace(/^n_/,""); };
 async function loadLV(){ if(!SHEET_ID||!VOTE_URL) return; try{ const R=csv(await (await fetch(GV("Votos"))).text()); if(!R[0]||R[0][1]!=="voter") return; const last={}; R.slice(1).forEach(r=>{ if(r[1]&&r[2]&&/^n_/.test(r[1])) last[r[1]+"|"+r[2]]=String(r[3]||"").replace(/^k_/,""); });
-    LV={}; Object.entries(last).forEach(([k,opt])=>{ const [v,st]=k.split("|"); if(!opt) return; LV[st]=LV[st]||{}; (LV[st][opt]=LV[st][opt]||[]).push(v); }); render(); }catch(e){} }
+    LV={}; Object.entries(last).forEach(([k,opt])=>{ const [v,st]=k.split("|"); if(!opt) return; LV[st]=LV[st]||{}; (LV[st][opt]=LV[st][opt]||[]).push(v); }); if(!state.manualSel) STOPS.forEach(s=>{ state.sel[s.id]=pick(s,"voted").key; }); render(); }catch(e){} }
 const voters=(s,o)=>LV&&LV[s.id]&&LV[s.id][o.key]||[];
 const vcount=(s,o)=>voters(s,o).length;
 const vtop=s=>{ const L=OPT[s.id].filter(o=>vcount(s,o)>0); return L.length?L.reduce((a,b)=>vcount(s,b)>vcount(s,a)?b:a):null; };
@@ -692,7 +692,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#llama")){ burst(innerWidth/2,innerHeight/3,["🦙"],40,true); return; }
   const ct=e.target.closest("[data-ctog]"); if(ct){ const k=ct.dataset.ctog; OPENS[k]=!OPENS[k]; render(); const el=document.getElementById("s-"+k); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start",behavior:"smooth"}); return; }
   const dk=e.target.closest("[data-detk]"); if(dk){ openDet(dk.dataset.dets,dk.dataset.detk); return; }
-  const ch=e.target.closest("[data-opt]"); if(ch){ const k=ch.dataset.stop; state.sel[k]=ch.dataset.opt; const was=calc()&&OPENS[k]; OPENS[k]=false; render(); if(was){ const el=document.getElementById("s-"+k); if(el){ if(el.scrollIntoView) el.scrollIntoView({block:"center",behavior:"smooth"}); const r=el.querySelector&&el.querySelector(".crow"); if(r&&r.classList){ r.classList.add("flash"); setTimeout(()=>r.classList.remove("flash"),1200); } } } return; }
+  const ch=e.target.closest("[data-opt]"); if(ch){ const k=ch.dataset.stop; state.sel[k]=ch.dataset.opt; state.manualSel=true; const was=calc()&&OPENS[k]; OPENS[k]=false; render(); if(was){ const el=document.getElementById("s-"+k); if(el){ if(el.scrollIntoView) el.scrollIntoView({block:"center",behavior:"smooth"}); const r=el.querySelector&&el.querySelector(".crow"); if(r&&r.classList){ r.classList.add("flash"); setTimeout(()=>r.classList.remove("flash"),1200); } } } return; }
   const go=e.target.closest("[data-go]"); if(go){ if(calc()){ const el=document.getElementById("s-"+go.dataset.go); if(el) el.scrollIntoView({block:"start"}); return; } CUR=go.dataset.go; CURSET=true; render(); const r=document.getElementById("tabs"); if(r&&r.scrollIntoView) r.scrollIntoView({block:"start",behavior:"smooth"}); return; }
   if(e.target.closest("[data-gomv]")){ const el=document.getElementById("traslados"); if(el&&el.scrollIntoView) el.scrollIntoView({block:"start",behavior:"smooth"}); return; }
   const ma=e.target.closest("[data-mvall]"); if(ma){ MOVES.forEach(m=>{ if(m.id) state.moves[m.id]=ma.dataset.mvall==="1"; }); render(); return; }
@@ -702,7 +702,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#vt-load")){ loadVotes(); loadLV(); return; }
   if(e.target.closest("#vt-apply")){ applyVotes(); return; }
   if(e.target.closest("#auto-n")){ state.manualN=false; autoN(); render(); return; }
-  const pr=e.target.closest("[data-preset]"); if(pr){ STOPS.forEach(s=>{ state.sel[s.id]=pick(s,pr.dataset.preset).key; }); render(); return; }
+  const pr=e.target.closest("[data-preset]"); if(pr){ state.manualSel=pr.dataset.preset!=="voted"; STOPS.forEach(s=>{ state.sel[s.id]=pick(s,pr.dataset.preset).key; }); render(); return; }
   const cd=e.target.closest(".card"); if(cd&&cd.dataset.s&&(e.target.closest("[data-det]")||!e.target.closest("a,button,summary,details,select,input"))){ openDet(cd.dataset.s,cd.dataset.k); return; }
 });
 document.addEventListener("keydown",e=>{ if(DET&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){ const tr=$("#det .gtrack"); if(tr) tr.scrollBy({left:(e.key==="ArrowRight"?1:-1)*tr.clientWidth,behavior:"smooth"}); return; }

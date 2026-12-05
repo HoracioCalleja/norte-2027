@@ -369,14 +369,13 @@ section.stop.vstop{padding:10px 0 6px;scroll-margin-top:60px}
 .mli img,.mli .nopic{width:60px;height:60px;border-radius:12px;object-fit:cover;display:grid;place-items:center;background:var(--line);font-size:24px}
 .mli>span{display:flex;flex-direction:column;gap:2px;min-width:0}.mli>span>b{font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mli .k{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
-.n{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font:800 10.5px var(--body);color:#17132b;flex:none}.n.w1{background:#a78bfa}.n.w2{background:#ff5c8a}
-.mpinw{background:none;border:0}.mpinw,.mpinw *{text-decoration:none!important;-webkit-text-decoration:none!important;border-bottom:0!important}.mpin.lft{left:auto;right:-30px;flex-direction:row-reverse}
+.n{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font:800 10.5px var(--body);color:#17132b;flex:none;background:#d4ff3a}
+.mpinw{background:none;border:0}.zlow .mwp{display:none}.mpinw,.mpinw *{text-decoration:none!important;-webkit-text-decoration:none!important;border-bottom:0!important}.mpin.lft{left:auto;right:-32px;flex-direction:row-reverse}.mpin span{display:flex;flex-direction:column;line-height:1.15;border-radius:10px!important;padding:4px 9px!important}.mpin span strong{font:800 13.5px var(--body)}.mpin span small{font:600 10.5px var(--body);opacity:.75}
 .mpin{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap}
-.mpin b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#17132b;font:800 14px var(--body);border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.45);flex:none;transition:transform .2s}
-.mpin.w1 b{background:#a78bfa}.mpin.w2 b{background:#ff5c8a}.mpinw:hover .mpin b{transform:scale(1.15)}
-.mpin span,.mwp span{background:rgba(15,18,28,.82);color:#fff;font:700 12.5px var(--body);padding:3px 9px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.mpin b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#17132b;background:#d4ff3a;font:800 15px var(--body);border:3px solid #0b0d14;box-shadow:0 0 0 2px #d4ff3a55,0 4px 14px rgba(0,0,0,.5);flex:none;transition:transform .2s}.mpinw:hover .mpin b{transform:scale(1.15)}
+.mpin span,.mwp span{background:rgba(11,13,20,.9);color:#fff;font:700 12.5px var(--body);padding:3px 9px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .mwp{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;white-space:nowrap;opacity:.9}
-.mwp i{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #555;margin:3px}.mwp b{font-size:15px;line-height:16px;width:16px;text-align:center;filter:drop-shadow(0 1px 2px #000)}.mwp span{font-size:11px;font-weight:600;padding:2px 7px}
+.mwp i{width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #555;margin:3px}.mwp b{font-size:13px;line-height:22px;width:22px;height:22px;text-align:center;border-radius:50%;background:#fff;color:#0b0d14;box-shadow:0 2px 8px rgba(0,0,0,.5);margin:-3px}.mwp span{font-size:11px;font-weight:600;padding:2px 7px}
 .mllama{position:absolute;left:0;top:0;font-size:32px;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}.mllama b{display:block;font-weight:400;animation:walk .35s steps(2) infinite}.east .mllama b{transform:scaleX(-1)}
 .mflow{animation:mflow 1.2s linear infinite}@keyframes mflow{to{stroke-dashoffset:-15}}
 .mpopw .leaflet-popup-content-wrapper{background:var(--surface);color:var(--ink);border-radius:20px;padding:0;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45)}
@@ -389,7 +388,7 @@ section.stop.vstop{padding:10px 0 6px;scroll-margin-top:60px}
 .mtip{background:rgba(15,18,28,.92);color:#fff;border:0;border-radius:12px;font:13px/1.35 var(--body);padding:7px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}.mtip::before{display:none}
 .mleg{background:rgba(15,18,28,.82);color:#fff;border-radius:14px;padding:7px 10px;font:600 11.5px var(--body);display:flex;flex-direction:column;gap:3px}.mleg i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}.mleg i.dsh{background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 7px)}
 .leaflet-control-layers{border-radius:12px!important}
-@media (max-width:760px){ .mapgrid{grid-template-columns:1fr} #map{height:66vh;border-radius:20px} .mlist{max-height:none} .mleg{font-size:10px;padding:5px 8px;display:grid;grid-template-columns:1fr 1fr;gap:2px 8px} .mpin span,.mwp span{font-size:11px;padding:2px 7px} }
+@media (max-width:760px){ .mapgrid{grid-template-columns:1fr} #map{height:66vh;border-radius:20px} .mlist{max-height:none} .mpin span strong{font-size:12px} .mpin span small{font-size:9.5px} }
 @media (prefers-reduced-motion: reduce){ .mflow,.mllama b{animation:none} }
 </style>
 </head>
@@ -430,7 +429,7 @@ section.stop.vstop{padding:10px 0 6px;scroll-margin-top:60px}
   <main id="stops"></main>
   <section id="mapsec" hidden><div class="mhead"><div><h3>El recorrido</h3><span class="when">16 → 31 de enero · 6 paradas · en cada una, el alojamiento más votado</span></div><button class="pill primary" id="mplay" type="button" data-mplay="1">▶ Recorrer el viaje</button></div>
     <div class="mapgrid"><div id="map" role="region" aria-label="Mapa del viaje"></div><ol class="mlist" id="mlist"></ol></div>
-    <p class="vnote" style="margin-top:10px">Los pines marcan cada pueblo; en la ficha está a cuánto del centro queda el alojamiento y el link para verlo exacto en Google Maps. Pasá el mouse o tocá una línea para ver cada traslado.</p></section>
+    <p class="vnote" style="margin-top:10px">Los números siguen el orden del viaje. La línea punteada es ripio (subida a San Francisco) y la blanca, la llegada en avión a Jujuy. Tocá una línea para ver el traslado, o un número para ver dónde dormimos.</p></section>
   <section class="stop" id="traslados">
     <div class="stophead"><h3>Traslados</h3><span class="when" id="mv-tot">por persona</span></div>
     <p class="stopnote">Vienen sin tildar: el total de arriba es solo alojamiento. Tildá lo que quieras sumar. Llegar y volver es de cada uno; lo de allá es gasto común.</p><div class="mvbar"><button class="pill" type="button" data-mvall="1">Sumar todo</button><button class="pill" type="button" data-mvall="0">Quitar todo</button></div>
@@ -746,11 +745,12 @@ async function roadLeg(pts){ const k=pts.map(p=>p.join(",")).join("|"); if(RC[k]
   try{ const ac=new AbortController(); const tm=setTimeout(()=>ac.abort(),7000);
     const r=await (await fetch(`https://router.project-osrm.org/route/v1/driving/${pts.map(p=>p[1]+","+p[0]).join(";")}?overview=full&geometries=geojson`,{signal:ac.signal})).json(); clearTimeout(tm);
     const c=r.routes[0].geometry.coordinates.map(([x,y])=>[+y.toFixed(5),+x.toFixed(5)]); if(c.length<2) throw 0; RC[k]=c; try{ localStorage.setItem("norte_rt1",JSON.stringify(RC)); }catch(e){} return c; }catch(e){ return null; } }
-const mcol=w=>w===1?"#a78bfa":w===2?"#ff5c8a":"#ffb703";
+const RC1="#d4ff3a";
 function drawRoutes(){ MROUTES.forEach(r=>{ MAP.removeLayer(r.line); r.flow&&MAP.removeLayer(r.flow); }); MROUTES=[];
+  const ord=[]; 
   mapLegs().forEach(lg=>{ if(lg.hide){ MROUTES.push({lg,coords:lg.p,line:L.polyline([],{}),flow:null}); return; }
-    const line=L.polyline(lg.p,{color:mcol(lg.w),weight:lg.dash?3:5,opacity:.95,dashArray:lg.dash?"2 9":null,lineCap:"round"}).addTo(MAP);
-    const flow=lg.dash?null:L.polyline(lg.p,{color:"#fff",weight:2,opacity:.55,dashArray:"1 14",className:"mflow",interactive:false}).addTo(MAP);
+    const flow=L.polyline(lg.p,{color:"#0b0d14",weight:lg.dash?6:9,opacity:.75,lineCap:"round",lineJoin:"round",interactive:false}).addTo(MAP);
+    const line=L.polyline(lg.p,{color:lg.noAnim?"#ffffff":RC1,weight:lg.dash?3:4.5,opacity:1,dashArray:lg.dash?"1 8":null,lineCap:"round",lineJoin:"round"}).addTo(MAP);
     line.bindTooltip(`<b>${lg.d} · ${esc(lg.t)}</b><br>${esc(lg.m)}`,{sticky:true,className:"mtip"});
     const R={lg,coords:lg.p,line,flow}; MROUTES.push(R);
     roadLeg(lg.p).then(c=>{ if(c&&MROUTES.includes(R)){ R.coords=c; line.setLatLngs(c); flow&&flow.setLatLngs(c); } }); });
@@ -767,35 +767,35 @@ function popHTML(s,i){ const o=mapOpt(s), v=vtop(s)===o, vc=v?vcount(s,o):0, p=p
       <a class="pill" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google Maps ↗</a>${o.links[0]?`<a class="pill" href="${o.links[0][1]}" target="_blank" rel="noopener">${esc(o.links[0][0])} ↗</a>`:""}</div></div></div>`; }
 function mapUpdate(){ if(state.tab!=="mapa") return; loadLeaflet().then(()=>{ const el=$("#map"); if(!el) return;
   if(!MAP){ MAP=L.map(el,{zoomControl:true,scrollWheelZoom:true,attributionControl:true,zoomSnap:.25});
-    const dark=matchMedia("(prefers-color-scheme: dark)").matches, ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/";
-    const osc=L.layerGroup([L.tileLayer(ESRI+"Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:"Mapa &copy; Esri, OpenStreetMap"}),L.tileLayer(ESRI+"Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:16})]);
-    const rel=L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png",{maxZoom:17,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, SRTM &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'});
-    const sat=L.layerGroup([L.tileLayer(ESRI+"World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Imágenes &copy; Esri"}),L.tileLayer(ESRI+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:18})]);
+    const dark=matchMedia("(prefers-color-scheme: dark)").matches, ESRI="https://server.arcgisonline.com/ArcGIS/rest/services/", ATT="Mapa &copy; Esri, OpenStreetMap";
+    const osc=L.layerGroup([L.tileLayer(ESRI+"Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,attribution:ATT}),L.tileLayer(ESRI+"Elevation/World_Hillshade_Dark/MapServer/tile/{z}/{y}/{x}",{maxZoom:16,detectRetina:true,opacity:.75}),L.tileLayer(ESRI+"Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{maxZoom:16})]);
+    const cla=L.tileLayer(ESRI+"World_Topo_Map/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:ATT});
+    const sat=L.layerGroup([L.tileLayer(ESRI+"World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,detectRetina:true,attribution:"Imágenes &copy; Esri"}),L.tileLayer(ESRI+"Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:18})]);
     const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
-    const first=dark?osc:rel; first.addTo(MAP);
-    let ok=0, bad=0; const watch=g=>(g.eachLayer?g.getLayers():[g]).forEach(t=>{ t.on("tileload",()=>ok++); t.on("tileerror",()=>{ if(++bad>=6&&!ok&&MAP.hasLayer(g)){ MAP.removeLayer(g); osm.addTo(MAP); } }); });
-    watch(osc); watch(rel);
-    L.control.layers({"Oscuro":osc,"Relieve":rel,"Satélite":sat,"Calles":osm},null,{position:"topright"}).addTo(MAP);
-    const lg=L.control({position:"bottomleft"}); lg.onAdd=()=>{ const d=L.DomUtil.create("div","mleg"); d.innerHTML=`<span><i style="background:#a78bfa"></i>Primera semana</span><span><i style="background:#ffb703"></i>Todos juntos</span><span><i style="background:#ff5c8a"></i>Segunda semana</span><span><i class="dsh"></i>Ripio o avión</span>`; return d; }; lg.addTo(MAP);
-    MLAY=L.layerGroup().addTo(MAP);
+    const first=dark?osc:cla; first.addTo(MAP);
+    let ok=0, bad=0; const watch=g=>(g.getLayers?g.getLayers():[g]).forEach(t=>{ t.on("tileload",()=>ok++); t.on("tileerror",()=>{ if(++bad>=8&&!ok&&MAP.hasLayer(g)){ MAP.removeLayer(g); osm.addTo(MAP); } }); });
+    watch(osc); watch(cla);
+    L.control.layers({"Oscuro con relieve":osc,"Claro":cla,"Satélite":sat,"Calles":osm},null,{position:"topright"}).addTo(MAP);
+
+    MLAY=L.layerGroup().addTo(MAP); const zc=()=>el.classList.toggle("zlow",MAP.getZoom()<9); MAP.on("zoomend",zc); zc();
     MAP.fitted=false; }
-  setTimeout(()=>{ MAP.invalidateSize(); if(!MAP.fitted){ MAP.fitBounds(L.latLngBounds(Object.values(GEO)),{paddingTopLeft:[30,30],paddingBottomRight:[30,innerWidth<760?110:70]}); MAP.fitted=true; } },60);
+  setTimeout(()=>{ MAP.invalidateSize(); if(!MAP.fitted){ MAP.fitBounds(L.latLngBounds(Object.values(GEO)),{paddingTopLeft:[30,30],paddingBottomRight:[innerWidth<760?90:130,40]}); MAP.fitted=true; } },60);
   if(MROUTES.ybase!==yBase()) drawRoutes();
   MLAY.clearLayers();
-  [["aepSalta","✈","Aeropuerto de Salta"],["aepJujuy","✈","Aeropuerto de Jujuy"],["humahuaca","","Humahuaca"],...(yBase()!=="Libertador"?[["Libertador","","Libertador"]]:[])].forEach(([k,ic,t])=>{
+  [["aepSalta","✈","Aeropuerto de Salta: llegada el 16/1"],["aepJujuy","✈","Aeropuerto de Jujuy: llegan los del 23/1 y volvemos el 31/1"]].forEach(([k,ic,t])=>{
     L.marker(GEO[k],{icon:L.divIcon({className:"mpinw",html:`<div class="mwp">${ic?`<b>${ic}</b>`:"<i></i>"}${ic?"":`<span>${t}</span>`}</div>`,iconSize:[16,16],iconAnchor:[8,8]}),keyboard:false,zIndexOffset:-500}).bindTooltip(t,{direction:"left",offset:[-8,0],className:"mtip"}).addTo(MLAY); });
-  STOPS.forEach((s,i)=>{ const m=L.marker(stopLL(s),{icon:L.divIcon({className:"mpinw",html:`<div class="mpin w${s.week1?1:2} ${s.id==="tilcara"?"lft":""}"><b>${i+1}</b><span>${s.id==="yungas"?yBase():s.name}</span></div>`,iconSize:[30,30],iconAnchor:[15,15]}),riseOnHover:true,alt:s.name}).addTo(MLAY);
+  STOPS.forEach((s,i)=>{ const m=L.marker(stopLL(s),{icon:L.divIcon({className:"mpinw",html:`<div class="mpin ${s.id==="tilcara"?"lft":""}"><b>${i+1}</b><span><strong>${s.id==="yungas"?yBase():s.name}</strong><small>${s.when.replace(" → ","–")} · ${s.nights} ${s.nights>1?"noches":"noche"}</small></span></div>`,iconSize:[32,32],iconAnchor:[16,16]}),riseOnHover:true,alt:s.name}).addTo(MLAY);
     m.bindPopup(popHTML(s,i),{maxWidth:280,minWidth:260,autoPanPadding:[20,20],className:"mpopw"}); m.on("popupopen",()=>{ MCUR=s.id; markList(); }); s._m=m; });
   $("#mlist").innerHTML=STOPS.map((s,i)=>{ const o=mapOpt(s), p=pp(s,o), v=vtop(s)===o, img=o.img.length?`img/${o.img[0]}.jpg`:"";
-    return `<li><button class="mli ${MCUR===s.id?"on":""}" type="button" data-mgo="${s.id}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="nopic">🏕️</span>`}<span><span class="k"><b class="n w${s.week1?1:2}">${i+1}</b>${s.id==="yungas"?`Yungas · ${yBase()}`:s.name} · ${s.when}</span><b>${esc(o.name)}</b><span class="k">${p==null?"Sin precio":`${fmt(p/s.nights)} p/p noche`} · ${v?`🔥 ${vcount(s,o)}`:"sin votos"}</span></span></button></li>`; }).join(""); }).catch(()=>{ $("#map").innerHTML=`<p class="vnote" style="padding:20px">No pude cargar el mapa. Probá recargar la página.</p>`; }); }
+    return `<li><button class="mli ${MCUR===s.id?"on":""}" type="button" data-mgo="${s.id}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="nopic">🏕️</span>`}<span><span class="k"><b class="n">${i+1}</b>${s.id==="yungas"?`Yungas · ${yBase()}`:s.name} · ${s.when}</span><b>${esc(o.name)}</b><span class="k">${p==null?"Sin precio":`${fmt(p/s.nights)} p/p noche`} · ${v?`🔥 ${vcount(s,o)}`:"sin votos"}</span></span></button></li>`; }).join(""); }).catch(()=>{ $("#map").innerHTML=`<p class="vnote" style="padding:20px">No pude cargar el mapa. Probá recargar la página.</p>`; }); }
 function markList(){ document.querySelectorAll(".mli").forEach(b=>b.classList.toggle("on",b.dataset.mgo===MCUR)); }
 function mapFocus(id){ const s=STOPS.find(x=>x.id===id); if(!MAP||!s) return; mapStop(); MCUR=id; markList(); MAP.flyTo(stopLL(s),id==="iruya"||id==="yungas"?12:13,{duration:1.1}); MAP.once("moveend",()=>s._m&&s._m.openPopup()); if(innerWidth<760){ const m=$("#map"); m&&m.scrollIntoView({block:"start",behavior:"smooth"}); } }
-function mapStop(){ if(!MPLAY) return; cancelAnimationFrame(MPLAY.raf); clearTimeout(MPLAY.to); MPLAY.trail&&MAP.removeLayer(MPLAY.trail); MPLAY.llama&&MAP.removeLayer(MPLAY.llama); MROUTES.forEach(r=>r.line.setStyle({opacity:.95})); MPLAY=null; const b=$("#mplay"); if(b) b.textContent="▶ Recorrer el viaje"; }
+function mapStop(){ if(!MPLAY) return; cancelAnimationFrame(MPLAY.raf); clearTimeout(MPLAY.to); MPLAY.trail&&MAP.removeLayer(MPLAY.trail); MPLAY.llama&&MAP.removeLayer(MPLAY.llama); MROUTES.forEach(r=>{ r.line.setStyle({opacity:1}); r.flow&&r.flow.setStyle({opacity:.75}); }); MPLAY=null; const b=$("#mplay"); if(b) b.textContent="▶ Recorrer el viaje"; }
 function mapPlay(){ if(!MAP) return; if(MPLAY){ mapStop(); return; } MAP.closePopup();
   const seq=MROUTES.filter(r=>!r.lg.noAnim); const all=seq.flatMap(r=>r.coords); MAP.flyToBounds(L.latLngBounds(all),{padding:[40,40],duration:.8});
-  MROUTES.forEach(r=>r.line.setStyle({opacity:.3}));
+  MROUTES.forEach(r=>{ r.line.setStyle({opacity:.25}); r.flow&&r.flow.setStyle({opacity:.3}); });
   const llama=L.marker(seq[0].coords[0],{icon:L.divIcon({className:"mpinw",html:`<div class="mllama"><b>🦙</b></div>`,iconSize:[34,34],iconAnchor:[17,30]}),interactive:false,zIndexOffset:2000}).addTo(MAP);
-  const trail=L.polyline([],{color:"#d4ff3a",weight:6,opacity:.95,lineCap:"round",interactive:false}).addTo(MAP);
+  const trail=L.polyline([],{color:"#ff5c8a",weight:6,opacity:.95,lineCap:"round",interactive:false}).addTo(MAP);
   MPLAY={llama,trail,raf:0,to:0}; const b=$("#mplay"); if(b) b.textContent="■ Parar";
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const leg=i=>{ if(!MPLAY) return; if(i>=seq.length){ MPLAY.to=setTimeout(mapStop,2500); return; }
